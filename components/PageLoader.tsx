@@ -15,8 +15,32 @@ export default function PageLoader() {
       .then((data) => setAnimationData(data))
       .catch((err) => console.error("Failed to load Lottie animation:", err));
 
-    const timer = setTimeout(() => setIsLoading(false), 2500);
-    return () => clearTimeout(timer);
+    // ✅ Disable scrolling while loading
+    document.body.style.overflow = "hidden";
+
+    // ✅ Wait for all files to load completely
+    const handleLoad = () => {
+      // Always start from top
+      window.scrollTo({ top: 0, behavior: "auto" });
+
+      // Fade-out delay to match loader
+      setTimeout(() => {
+        setIsLoading(false);
+        document.body.style.overflow = "auto"; // Re-enable scroll
+      }, 4100); // same as your animation timer
+    };
+
+    if (document.readyState === "complete") {
+      handleLoad();
+    } else {
+      window.addEventListener("load", handleLoad);
+    }
+
+    // Cleanup
+    return () => {
+      window.removeEventListener("load", handleLoad);
+      document.body.style.overflow = "auto";
+    };
   }, []);
 
   if (!animationData) return null; // wait until JSON loads

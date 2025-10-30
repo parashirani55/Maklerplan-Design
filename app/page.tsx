@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
+import StatsCounters from "@/components/StatsCounters";
 
 export default function Home() {
   return (
@@ -17,7 +18,7 @@ export default function Home() {
           Your digital partner for intelligent and efficient broker solutions.
         </p>
       </section>
-
+      <StatsCounters />
       <Footer />
       <ScrollToTop />
     </main>

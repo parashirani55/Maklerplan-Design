@@ -1,4 +1,3 @@
-// app/layout.tsx
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -25,6 +24,9 @@ const overpass = Overpass({
 export const metadata: Metadata = {
   title: "Maklerplan",
   description: "Redesigned Maklerplan website",
+  icons: {
+    icon: "/favicon.svg", // ✅ added here
+  },
 };
 
 export default function RootLayout({
@@ -37,9 +39,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${overpass.className} antialiased relative overflow-x-hidden`}
       >
-        {/* 👇 Add loader here */}
         <PageLoader />
-
         <MouseTrackerWrapper />
         {children}
       </body>
