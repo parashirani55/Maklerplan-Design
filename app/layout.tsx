@@ -3,7 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Overpass } from "next/font/google";
 import MouseTrackerWrapper from "@/components/MouseTracker";
-import PageLoader from "@/components/PageLoader"; // 👈 import here
+import PageLoader from "@/components/PageLoader";
+import SmoothScroll from "@/components/SmoothScroll"; // ✅ import here
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   title: "Maklerplan",
   description: "Redesigned Maklerplan website",
   icons: {
-    icon: "/favicon.svg", // ✅ added here
+    icon: "/favicon.svg",
   },
 };
 
@@ -41,6 +42,7 @@ export default function RootLayout({
       >
         <PageLoader />
         <MouseTrackerWrapper />
+        <SmoothScroll /> {/* 👈 Add here — global smooth scrolling */}
         {children}
       </body>
     </html>
